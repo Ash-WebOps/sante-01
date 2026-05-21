@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sante Global — A Legacy of Excellence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12110F;
+  --navy:#0D1E35;
+  --navy2:#162B47;
+  --gold:#B8922A;
+  --gold2:#D4AA4A;
+  --gold-pale:#F5EDD8;
+  --cream:#FAF8F3;
+  --white:#FFFFFF;
+  --muted:#6B6460;
+  --border:#E6DDD0;
+  --border2:#D6CABC;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden;}
+
+/* ─── LOADER ─── */
+#loader{position:fixed;inset:0;background:var(--navy);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity 0.6s ease;}
+#loader.gone{opacity:0;pointer-events:none;}
+.loader-logo{font-family:'Playfair Display',serif;font-size:2rem;color:#fff;letter-spacing:0.12em;}
+.loader-logo span{color:var(--gold2);}
+.loader-bar{width:120px;height:1px;background:rgba(255,255,255,0.15);position:relative;overflow:hidden;}
+.loader-bar::after{content:'';position:absolute;left:-100%;top:0;height:100%;width:100%;background:var(--gold2);animation:lb 1.4s ease forwards;}
+@keyframes lb{to{left:0}}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:72px;display:flex;align-items:center;padding:0 7%;background:rgba(255,255,255,0.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:500;color:var(--navy);cursor:pointer;letter-spacing:0.04em;user-select:none;margin-right:auto;}
+.nav-logo em{color:var(--gold);font-style:italic;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-size:0.72rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;cursor:pointer;position:relative;transition:color 0.25s;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width 0.3s ease;}
+.nav-links a:hover{color:var(--navy);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{margin-left:2.5rem;font-size:0.72rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--navy);border:1px solid var(--navy);padding:8px 20px;cursor:pointer;transition:all 0.25s;background:transparent;font-family:'Jost',sans-serif;}
+.nav-cta:hover{background:var(--navy);color:#fff;}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;margin-left:1.5rem;}
+.ham span{display:block;width:22px;height:1.5px;background:var(--navy);}
+
+/* ─── PAGE SYSTEM ─── */
+.page{display:none;padding-top:72px;min-height:100vh;}
+.page.active{display:block;animation:rise 0.45s cubic-bezier(.22,.68,0,1.2);}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── BUTTONS ─── */
+.btn-dark{display:inline-flex;align-items:center;gap:10px;font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;background:var(--navy);color:#fff;padding:14px 30px;border:none;cursor:pointer;transition:all 0.25s;text-decoration:none;}
+.btn-dark:hover{background:var(--navy2);}
+.btn-dark .arr{transition:transform 0.25s;}
+.btn-dark:hover .arr{transform:translateX(4px);}
+.btn-out{display:inline-flex;align-items:center;gap:10px;font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;background:transparent;color:var(--navy);padding:13px 29px;border:1px solid var(--navy);cursor:pointer;transition:all 0.25s;text-decoration:none;}
+.btn-out:hover{background:var(--navy);color:#fff;}
+.btn-gold{display:inline-flex;align-items:center;gap:10px;font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;background:var(--gold);color:#fff;padding:14px 30px;border:none;cursor:pointer;transition:all 0.25s;text-decoration:none;}
+.btn-gold:hover{background:var(--gold2);}
+
+/* ─── BREADCRUMB ─── */
+.bc{padding:18px 7%;border-bottom:1px solid var(--border);font-size:0.72rem;color:var(--muted);letter-spacing:0.05em;display:flex;gap:0.55rem;flex-wrap:wrap;}
+.bc a{color:var(--gold);cursor:pointer;}
+.bc a:hover{text-decoration:underline;}
+
+/* ─── LABELS ─── */
+.eyebrow{font-size:0.65rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:0.55rem;}
+.d-title{font-family:'Playfair Display',serif;font-size:clamp(2.1rem,3.8vw,3.4rem);font-weight:400;line-height:1.12;color:var(--navy);}
+.d-title em{font-style:italic;color:var(--gold);}
+.d-sub{font-size:0.9rem;font-weight:300;line-height:1.9;color:var(--muted);max-width:520px;margin-top:1rem;}
+
+/* ═══ HOME ═══ */
+.hero{min-height:calc(100vh - 72px);background:var(--navy);display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 7%;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;right:0;top:0;bottom:0;width:50%;background:linear-gradient(135deg,#162B47 0%,#0D1E35 100%);z-index:0;}
+.hero-bg-line{position:absolute;top:0;left:50%;width:1px;height:100%;background:rgba(184,146,42,0.15);}
+.hero-left{position:relative;z-index:1;padding-right:6%;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:0.65rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold2);margin-bottom:2rem;}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold2);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,4.5vw,4.6rem);font-weight:400;color:#fff;line-height:1.07;margin-bottom:1.5rem;}
+.hero h1 em{font-style:italic;color:var(--gold2);}
+.hero p{font-size:0.92rem;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.9;margin-bottom:2.5rem;max-width:440px;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.hero-right{position:relative;z-index:1;padding-left:8%;}
+.hero-stats{display:flex;flex-direction:column;gap:0;border:1px solid rgba(184,146,42,0.2);}
+.h-stat{padding:2rem 2.5rem;border-bottom:1px solid rgba(184,146,42,0.15);}
+.h-stat:last-child{border-bottom:none;}
+.h-stat strong{display:block;font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:400;color:var(--gold2);line-height:1;}
+.h-stat span{font-size:0.7rem;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.38);margin-top:6px;display:block;}
+
+/* Marquee */
+.marquee-wrap{background:var(--navy);padding:20px 0;overflow:hidden;border-top:1px solid rgba(184,146,42,0.15);border-bottom:1px solid rgba(184,146,42,0.15);}
+.marquee-track{display:flex;gap:3rem;white-space:nowrap;animation:mq 22s linear infinite;}
+.marquee-track span{font-size:0.68rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);}
+.marquee-track em{color:var(--gold2);font-style:normal;}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* What We Do */
+.wwd{padding:100px 7%;background:var(--white);}
+.wwd-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;gap:2rem;flex-wrap:wrap;}
+.cats-list{display:flex;flex-direction:column;}
+.cat-row{display:grid;grid-template-columns:80px 1fr auto;align-items:center;padding:28px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:all 0.28s;gap:2rem;}
+.cat-row:first-child{border-top:1px solid var(--border);}
+.cat-row:hover{padding-left:10px;}
+.cat-row:hover .cr-num{color:var(--gold);}
+.cat-row:hover .cr-arr{background:var(--navy);color:#fff;}
+.cr-num{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--border2);font-weight:400;transition:color 0.28s;}
+.cr-mid{display:flex;align-items:center;gap:2.5rem;flex-wrap:wrap;}
+.cr-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:400;color:var(--navy);}
+.cr-brands{display:flex;gap:0.45rem;flex-wrap:wrap;}
+.cr-brand{font-size:0.67rem;font-weight:500;letter-spacing:0.08em;color:var(--muted);border:1px solid var(--border);padding:3px 11px;}
+.cr-arr{width:38px;height:38px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.9rem;color:var(--navy);transition:all 0.28s;flex-shrink:0;}
+
+/* About band */
+.about-band{background:var(--cream);padding:100px 7%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.ab-img{aspect-ratio:4/3;background:var(--navy);position:relative;overflow:hidden;}
+.ab-img-inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:2.5rem;background:linear-gradient(to top,rgba(13,30,53,0.95) 0%,transparent 55%);}
+.ab-img-inner p{font-size:0.82rem;font-weight:300;color:rgba(255,255,255,0.7);line-height:1.8;}
+.ab-img-inner strong{font-family:'Playfair Display',serif;font-size:1.15rem;color:#fff;font-style:italic;display:block;margin-bottom:0.4rem;}
+.ab-facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:2.5rem;}
+.ab-fact{background:var(--white);padding:1.4rem 1.6rem;}
+.ab-fact strong{display:block;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:400;color:var(--gold);}
+.ab-fact span{font-size:0.75rem;font-weight:400;letter-spacing:0.08em;color:var(--muted);margin-top:4px;display:block;}
+
+/* ═══ CATEGORY HERO ═══ */
+.cat-hero{background:var(--navy);padding:80px 7% 90px;position:relative;overflow:hidden;}
+.cat-hero::after{content:'';position:absolute;bottom:0;left:7%;right:7%;height:1px;background:rgba(184,146,42,0.2);}
+.cat-hero .eyebrow{color:rgba(212,170,74,0.8);}
+.cat-hero .d-title{color:#fff;}
+.cat-hero .d-sub{color:rgba(255,255,255,0.5);}
+
+/* ═══ BRAND CARDS ═══ */
+.brands-sec{padding:80px 7%;background:var(--white);}
+.brands-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--border);}
+.b-card{background:var(--white);padding:2.4rem;cursor:pointer;transition:background 0.28s;position:relative;overflow:hidden;}
+.b-card:hover{background:var(--cream);}
+.b-card::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:width 0.4s ease;}
+.b-card:hover::after{width:100%;}
+.b-icon{font-size:1.5rem;margin-bottom:1.2rem;}
+.b-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:400;color:var(--navy);margin-bottom:0.3rem;}
+.b-type{font-size:0.65rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.b-desc{font-size:0.85rem;font-weight:300;color:var(--muted);line-height:1.85;margin-bottom:1.5rem;}
+.b-tags{display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:1.6rem;}
+.b-tag{font-size:0.63rem;font-weight:500;letter-spacing:0.08em;color:var(--muted);border:1px solid var(--border2);padding:3px 10px;}
+.b-link{font-size:0.68rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--navy);display:flex;align-items:center;gap:6px;transition:gap 0.25s;}
+.b-card:hover .b-link{gap:10px;color:var(--gold);}
+
+/* ═══ PRODUCT DETAIL ═══ */
+.prod-sec{padding:80px 7%;background:var(--white);}
+.prod-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-bottom:70px;}
+.prod-intro-r p{font-size:0.88rem;font-weight:300;color:var(--muted);line-height:1.95;margin-bottom:1rem;}
+.divider{width:40px;height:1px;background:var(--gold);margin:0 0 2rem;}
+.p-list{display:flex;flex-direction:column;gap:1px;background:var(--border);margin-bottom:60px;}
+.p-item{background:var(--white);padding:2rem 2.2rem;transition:background 0.25s;}
+.p-item:hover{background:var(--cream);}
+.p-item h4{font-family:'Playfair Display',serif;font-size:1.08rem;font-weight:400;color:var(--navy);margin-bottom:0.5rem;}
+.p-item p{font-size:0.83rem;font-weight:300;color:var(--muted);line-height:1.8;}
+.p-item-tags{display:flex;flex-wrap:wrap;gap:0.3rem;margin-top:0.7rem;}
+.tag-sm{font-size:0.61rem;font-weight:500;letter-spacing:0.07em;color:var(--muted);border:1px solid var(--border2);padding:2px 9px;}
+.spec-wrap{margin-bottom:60px;}
+.spec-wrap h3{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:400;color:var(--navy);margin-bottom:1.2rem;}
+table.spec{width:100%;border-collapse:collapse;}
+table.spec thead th{font-size:0.65rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);padding:10px 18px;text-align:left;border-bottom:2px solid var(--navy);}
+table.spec td{font-size:0.85rem;font-weight:300;color:var(--ink);padding:14px 18px;border-bottom:1px solid var(--border);}
+table.spec tr:last-child td{border-bottom:none;}
+table.spec td:first-child{font-weight:500;color:var(--navy);width:34%;}
+
+/* DivinaEco panel */
+.divina-panel{background:var(--navy);padding:80px 7%;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+.dp-eyebrow{font-size:0.65rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold2);margin-bottom:0.7rem;}
+.dp-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:400;color:#fff;font-style:italic;line-height:1.1;margin-bottom:1.25rem;}
+.dp-desc{font-size:0.88rem;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.9;margin-bottom:2rem;}
+.dp-feats{list-style:none;display:flex;flex-direction:column;gap:1rem;}
+.dp-feats li{display:flex;gap:1rem;align-items:flex-start;}
+.dp-feats li::before{content:'';width:20px;height:1px;background:var(--gold2);margin-top:10px;flex-shrink:0;}
+.dp-feats li div strong{font-size:0.84rem;color:#fff;display:block;margin-bottom:2px;}
+.dp-feats li div span{font-size:0.8rem;font-weight:300;color:rgba(255,255,255,0.48);}
+.dp-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.2rem;}
+.dp-right{background:rgba(255,255,255,0.04);border:1px solid rgba(184,146,42,0.2);padding:2.8rem;}
+.dp-spec-row{display:flex;justify-content:space-between;align-items:baseline;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+.dp-spec-row:last-child{border-bottom:none;}
+.dp-spec-row .sk{font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);}
+.dp-spec-row .sv{font-size:0.85rem;font-weight:400;color:#fff;}
+
+/* Coming soon */
+.coming-sec{padding:80px 7%;background:var(--cream);}
+.coming-inner{border:1px solid var(--border);padding:60px;text-align:center;background:var(--white);}
+.coming-inner p{font-size:0.87rem;font-weight:300;color:var(--muted);max-width:460px;margin:0 auto 2rem;line-height:1.9;}
+
+/* ═══ CONTACT ═══ */
+.contact-sec{padding:100px 7%;background:var(--white);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.c-item{display:flex;gap:1.4rem;align-items:flex-start;padding:1.4rem 0;border-bottom:1px solid var(--border);}
+.c-item:last-child{border-bottom:none;}
+.c-ico{font-size:1rem;margin-top:2px;flex-shrink:0;}
+.c-txt strong{display:block;font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--navy);margin-bottom:4px;}
+.c-txt span{font-size:0.84rem;font-weight:300;color:var(--muted);line-height:1.7;}
+.contact-form-box h3{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:400;color:var(--navy);margin-bottom:0.5rem;}
+.contact-form-box .sub{font-size:0.83rem;font-weight:300;color:var(--muted);margin-bottom:2.2rem;line-height:1.7;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.f-field{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem;}
+.f-field label{font-size:0.65rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--navy);}
+.f-field input,.f-field select,.f-field textarea{font-family:'Jost',sans-serif;font-size:0.88rem;font-weight:300;color:var(--ink);background:var(--cream);border:1px solid var(--border);padding:13px 16px;outline:none;transition:border-color 0.2s;-webkit-appearance:none;}
+.f-field input:focus,.f-field select:focus,.f-field textarea:focus{border-color:var(--navy);}
+.f-field input::placeholder,.f-field textarea::placeholder{color:var(--border2);}
+.f-field select{color:var(--muted);}
+.f-field select option{color:var(--ink);}
+.f-field textarea{resize:vertical;}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--navy);}
+.footer-main{padding:72px 7%;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:4rem;border-bottom:1px solid rgba(255,255,255,0.06);}
+.f-brand .fl{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:400;color:#fff;margin-bottom:0.3rem;}
+.f-brand .fl em{color:var(--gold2);font-style:italic;}
+.f-brand .fst{font-size:0.65rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:1.25rem;}
+.f-brand p{font-size:0.81rem;font-weight:300;color:rgba(255,255,255,0.45);line-height:1.85;max-width:240px;}
+.f-col h4{font-size:0.65rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:1.4rem;}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:0.75rem;}
+.f-col ul li a{font-size:0.83rem;font-weight:300;color:rgba(255,255,255,0.55);cursor:pointer;text-decoration:none;transition:color 0.2s;}
+.f-col ul li a:hover{color:var(--gold2);}
+.f-contact p{font-size:0.81rem;font-weight:300;color:rgba(255,255,255,0.45);line-height:1.85;margin-bottom:0.5rem;}
+.f-contact .femail{color:var(--gold2);font-size:0.81rem;font-weight:400;}
+.footer-bottom{padding:24px 7%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-bottom p{font-size:0.73rem;font-weight:300;color:rgba(255,255,255,0.25);}
+.footer-bottom .f-links{display:flex;gap:2rem;}
+.footer-bottom .f-links a{font-size:0.7rem;font-weight:300;color:rgba(255,255,255,0.28);text-decoration:none;cursor:pointer;transition:color 0.2s;}
+.footer-bottom .f-links a:hover{color:var(--gold2);}
+
+/* About page */
+.about-hero{background:var(--cream);padding:80px 7%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.about-body{padding:80px 7%;background:var(--white);}
+.timeline{margin:3rem 0;display:flex;flex-direction:column;}
+.tl-item{display:grid;grid-template-columns:90px 1fr;gap:2rem;padding:2rem 0;border-bottom:1px solid var(--border);}
+.tl-year{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold);font-weight:400;}
+.tl-content h4{font-size:0.83rem;font-weight:600;color:var(--navy);margin-bottom:0.4rem;letter-spacing:0.04em;}
+.tl-content p{font-size:0.83rem;font-weight:300;color:var(--muted);line-height:1.8;}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;background:var(--border);margin-top:60px;}
+.val{background:var(--cream);padding:2.4rem;}
+.val h4{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:400;color:var(--navy);margin-bottom:0.6rem;}
+.val p{font-size:0.82rem;font-weight:300;color:var(--muted);line-height:1.8;}
+
+/* MOBILE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding:60px 5% 50px;}
+  .hero::before{display:none;}
+  .hero-right{padding-left:0;margin-top:2.5rem;}
+  .hero-stats{flex-direction:row;flex-wrap:wrap;}
+  .h-stat{padding:1.4rem 1.8rem;flex:1;min-width:120px;}
+  .about-band{grid-template-columns:1fr;gap:40px;}
+  .ab-img{aspect-ratio:16/7;}
+  .divina-panel{grid-template-columns:1fr;gap:40px;}
+  .contact-grid{grid-template-columns:1fr;gap:50px;}
+  .footer-main{grid-template-columns:1fr 1fr;gap:2.5rem;}
+  .about-hero{grid-template-columns:1fr;}
+  .prod-intro{grid-template-columns:1fr;}
+  .cat-row{grid-template-columns:50px 1fr auto;gap:1rem;}
+  nav{padding:0 5%;}
+  .nav-links,.nav-cta{display:none;}
+  .ham{display:flex;}
+  .wwd,.brands-sec,.prod-sec,.contact-sec,.about-body,.coming-sec{padding-left:5%;padding-right:5%;}
+  .bc,.cat-hero,.about-hero,.about-band,.marquee-wrap,.footer-main,.footer-bottom{padding-left:5%;padding-right:5%;}
+  .form-row{grid-template-columns:1fr;}
+}
+@media(max-width:560px){
+  .footer-main{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="loader-logo">Sante <span>Global</span></div><div class="loader-bar"></div></div>
+
+<nav id="main-nav">
+  <div class="nav-logo" onclick="go('home')">Sante <em>Global</em></div>
+  <ul class="nav-links">
+    <li><a onclick="go('home')">Home</a></li>
+    <li><a onclick="go('products')">Products</a></li>
+    <li><a onclick="go('about')">About</a></li>
+  </ul>
+  <button class="nav-cta" onclick="go('contact')">Contact Us</button>
+  <div class="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ══════════ HOME ══════════ -->
+<div id="p-home" class="page active">
+  <section class="hero">
+    <div class="hero-bg-line"></div>
+    <div class="hero-left">
+      <div class="hero-eyebrow">Established 1992 · Dhule, Maharashtra</div>
+      <h1>A Conglomerate<br>Built on<br><em>Three Decades</em><br>of Excellence</h1>
+      <p>Sante Global spans five industries — Packaging, Healthcare, Real Estate, Import/Export, and Plastics — delivering quality-first solutions across India and the world.</p>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="go('products')">Explore Products <span class="arr">→</span></button>
+        <button class="btn-out" style="color:#fff;border-color:rgba(255,255,255,0.25);" onclick="go('about')">Our Story</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stats">
+        <div class="h-stat"><strong>32+</strong><span>Years of Legacy</span></div>
+        <div class="h-stat"><strong>25+</strong><span>Countries Served</span></div>
+        <div class="h-stat"><strong>5</strong><span>Industry Verticals</span></div>
+        <div class="h-stat"><strong>12+</strong><span>Active Brands</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Packaging</span><em>✦</em><span>Healthcare</span><em>✦</em><span>Real Estate</span><em>✦</em><span>Import &amp; Export</span><em>✦</em><span>Plastic &amp; Polymer</span><em>✦</em>
+      <span>Packaging</span><em>✦</em><span>Healthcare</span><em>✦</em><span>Real Estate</span><em>✦</em><span>Import &amp; Export</span><em>✦</em><span>Plastic &amp; Polymer</span><em>✦</em>
+    </div>
+  </div>
+
+  <section class="wwd">
+    <div class="wwd-header">
+      <div><div class="eyebrow">What We Do</div><div class="d-title">Five Pillars of the<br><em>Sante Global</em> Group</div></div>
+      <div class="d-sub" style="margin-top:0;">From sustainable packaging to healthcare solutions, real estate to global trade — our portfolio touches every corner of modern industry.</div>
+    </div>
+    <div class="cats-list">
+      <div class="cat-row" onclick="go('packaging')"><div class="cr-num">01</div><div class="cr-mid"><div class="cr-title">Packaging</div><div class="cr-brands"><span class="cr-brand">Sante Global</span><span class="cr-brand">DivinaEco Pack</span></div></div><div class="cr-arr">→</div></div>
+      <div class="cat-row" onclick="go('healthcare')"><div class="cr-num">02</div><div class="cr-mid"><div class="cr-title">Healthcare</div><div class="cr-brands"><span class="cr-brand">Sante Life Science</span><span class="cr-brand">Arcmedic</span><span class="cr-brand">Govind Hospitals</span></div></div><div class="cr-arr">→</div></div>
+      <div class="cat-row" onclick="go('realestate')"><div class="cr-num">03</div><div class="cr-mid"><div class="cr-title">Real Estate</div><div class="cr-brands"><span class="cr-brand">Sante Global</span><span class="cr-brand">Manik Constructions</span><span class="cr-brand">Shiv Builders</span><span class="cr-brand">Om Narayan</span></div></div><div class="cr-arr">→</div></div>
+      <div class="cat-row" onclick="go('importexport')"><div class="cr-num">04</div><div class="cr-mid"><div class="cr-title">Merchant Import / Export</div><div class="cr-brands"><span class="cr-brand">Sante Global</span></div></div><div class="cr-arr">→</div></div>
+      <div class="cat-row" onclick="go('plastic')"><div class="cr-num">05</div><div class="cr-mid"><div class="cr-title">Plastic &amp; Polymer</div><div class="cr-brands"><span class="cr-brand">Himalay</span><span class="cr-brand">Diamond</span><span class="cr-brand">Him Strong</span><span class="cr-brand">Himalay Tuff</span></div></div><div class="cr-arr">→</div></div>
+    </div>
+  </section>
+
+  <section class="about-band">
+    <div class="ab-img">
+      <div class="ab-img-inner">
+        <strong>"Eco-friendly packaging solutions, built on 32 years of excellence."</strong>
+        <p>Sante Global Industries LLP · Dhule, Maharashtra · Est. 1992</p>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow">About the Group</div>
+      <div class="d-title">Rooted in Dhule,<br><em>Reaching the World</em></div>
+      <p class="d-sub">Founded in 1992 as a paper packaging manufacturer, Sante Global has grown into a diversified industrial conglomerate with presence across five major sectors and 25+ countries worldwide.</p>
+      <div class="ab-facts">
+        <div class="ab-fact"><strong>32+</strong><span>Years of manufacturing</span></div>
+        <div class="ab-fact"><strong>25+</strong><span>Export countries</span></div>
+        <div class="ab-fact"><strong>5</strong><span>Industry verticals</span></div>
+        <div class="ab-fact"><strong>12+</strong><span>Active brands</span></div>
+      </div>
+      <div style="margin-top:2.5rem;"><button class="btn-dark" onclick="go('about')">Our Story <span class="arr">→</span></button></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-main">
+      <div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>A diversified industrial group spanning five industries, built on 32 years of manufacturing excellence from Dhule, Maharashtra.</p></div>
+      <div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li><li><a onclick="go('importexport')">Import / Export</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div>
+      <div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About Us</a></li><li><a onclick="go('contact')">Contact</a></li><li><a href="https://santeglobal.co" target="_blank">Packaging Site</a></li><li><a href="https://divinaeco.com" target="_blank">DivinaEco</a></li></ul></div>
+      <div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Plot No H-2/1, Awdhan MIDC, Near Laling Toll Plaza, Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p><p class="femail">santeglobal21@gmail.com</p></div></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Sante Global Industries LLP. All rights reserved.</p><div class="f-links"><a>Privacy Policy</a><a>Terms of Service</a></div></div>
+  </footer>
+</div>
+
+<!-- ══════════ PRODUCTS ══════════ -->
+<div id="p-products" class="page">
+  <div class="cat-hero"><div class="eyebrow">Our Portfolio</div><div class="d-title">Product Categories</div><p class="d-sub">Five verticals, twelve brands — each built on the Sante promise of quality, reliability, and excellence.</p></div>
+  <div class="brands-sec">
+    <div class="brands-grid">
+      <div class="b-card" onclick="go('packaging')"><div class="b-icon">📦</div><div class="b-name">Packaging</div><div class="b-type">Category 01 · 2 Brands</div><p class="b-desc">Eco-certified paper packaging raw materials and premium paper cups for food service worldwide.</p><div class="b-tags"><span class="b-tag">Sante Global</span><span class="b-tag">DivinaEco Pack</span></div><div class="b-link">Explore <span>→</span></div></div>
+      <div class="b-card" onclick="go('healthcare')"><div class="b-icon">🏥</div><div class="b-name">Healthcare</div><div class="b-type">Category 02 · 3 Brands</div><p class="b-desc">Medical devices, surgical implants, and hospital supply chains for institutions across India.</p><div class="b-tags"><span class="b-tag">Sante Life Science</span><span class="b-tag">Arcmedic</span><span class="b-tag">Govind Hospitals</span></div><div class="b-link">Explore <span>→</span></div></div>
+      <div class="b-card" onclick="go('realestate')"><div class="b-icon">🏗️</div><div class="b-name">Real Estate</div><div class="b-type">Category 03 · 4 Brands</div><p class="b-desc">Quality residential and commercial developments across Maharashtra.</p><div class="b-tags"><span class="b-tag">Sante Global</span><span class="b-tag">Manik Constructions</span><span class="b-tag">Shiv Builders</span><span class="b-tag">Om Narayan</span></div><div class="b-link">Explore <span>→</span></div></div>
+      <div class="b-card" onclick="go('importexport')"><div class="b-icon">🌐</div><div class="b-name">Import / Export</div><div class="b-type">Category 04 · 1 Brand</div><p class="b-desc">Global trading in industrial machinery and premium food products including olive oil.</p><div class="b-tags"><span class="b-tag">Sante Global</span></div><div class="b-link">Explore <span>→</span></div></div>
+      <div class="b-card" onclick="go('plastic')"><div class="b-icon">♻️</div><div class="b-name">Plastic &amp; Polymer</div><div class="b-type">Category 05 · 4 Brands</div><p class="b-desc">Durable household plastics, water tanks, and innovative solar floater technology.</p><div class="b-tags"><span class="b-tag">Himalay</span><span class="b-tag">Diamond</span><span class="b-tag">Him Strong</span><span class="b-tag">Himalay Tuff</span></div><div class="b-link">Explore <span>→</span></div></div>
+    </div>
+  </div>
+  <footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>A diversified industrial group spanning five industries, built on 32 years of manufacturing excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li><li><a onclick="go('importexport')">Import / Export</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About Us</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Plot No H-2/1, Awdhan MIDC, Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p><div class="f-links"><a>Privacy Policy</a><a>Terms of Service</a></div></div></footer>
+</div>
+
+<!-- ══════════ PACKAGING ══════════ -->
+<div id="p-packaging" class="page">
+  <div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<span>Packaging</span></div>
+  <div class="cat-hero"><div class="eyebrow">Category 01</div><div class="d-title">Packaging</div><p class="d-sub">Eco-certified paper packaging built on 32 years of manufacturing excellence — for food service, retail, and industrial applications worldwide.</p></div>
+  <div class="brands-sec">
+    <div class="brands-grid">
+      <div class="b-card" onclick="go('pk-sante')"><div class="b-icon">🏭</div><div class="b-name">Sante Global</div><div class="b-type">Raw Materials &amp; Paper Cups</div><p class="b-desc">India's trusted manufacturer of paper packaging raw materials — corrugated products, laminates, and paper cup blanks since 1992.</p><div class="b-tags"><span class="b-tag">Corrugated</span><span class="b-tag">Laminates</span><span class="b-tag">Paper Cups</span><span class="b-tag">Film &amp; Foil</span></div><div class="b-link">View Products <span>→</span></div></div>
+      <div class="b-card" onclick="go('pk-divina')"><div class="b-icon">☕</div><div class="b-name">DivinaEco Pack</div><div class="b-type">Premium Paper Cups · Sister Brand</div><p class="b-desc">Premium paper cup solutions for modern cafes, restaurants, and QSRs — food-grade certified, biodegradable, and beautifully printable. 2 Oz to 32 Oz.</p><div class="b-tags"><span class="b-tag">2oz–32oz</span><span class="b-tag">Ripple Wall</span><span class="b-tag">Custom Print</span><span class="b-tag">Biodegradable</span></div><div class="b-link">View Products <span>→</span></div></div>
+    </div>
+  </div>
+  <footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of manufacturing excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li><li><a onclick="go('importexport')">Import / Export</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p><div class="f-links"><a>Privacy Policy</a><a>Terms of Service</a></div></div></footer>
+</div>
+
+<!-- ══════════ SANTE PACKAGING ══════════ -->
+<div id="p-pk-sante" class="page">
+  <div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<a onclick="go('packaging')">Packaging</a>›<span>Sante Global</span></div>
+  <div class="cat-hero"><div class="eyebrow">Packaging · Sante Global</div><div class="d-title">Paper Packaging Products</div><p class="d-sub">High-quality raw materials and finished packaging — certified food-grade, eco-friendly, and fully customisable. Manufactured at Dhule, Maharashtra.</p></div>
+  <div class="prod-sec">
+    <div class="prod-intro">
+      <div><div class="eyebrow">Our Range</div><div class="d-title" style="font-size:2rem;">Raw Materials &amp;<br><em>Finished Goods</em></div></div>
+      <div class="prod-intro-r"><div class="divider"></div><p>Sante Global Industries LLP has been manufacturing paper packaging materials since 1992. Every product is built to food-grade, biodegradable, and international export standards — serving manufacturers, brands, and QSRs across 25+ countries.</p><p>Our range spans corrugated papers, multi-layer laminates, film and foil substrates, and finished paper cup blanks for every size and application.</p></div>
+    </div>
+    <div class="p-list">
+      <div class="p-item"><h4>Corrugated Products</h4><p>Multi-ply corrugated sheets and blanks for ripple wall cups, triple wall cups, gift wrap, and flower packaging.</p><div class="p-item-tags"><span class="tag-sm">Virgin Kraft</span><span class="tag-sm">Bleach Kraft</span><span class="tag-sm">Recyclable Kraft</span><span class="tag-sm">90–300 GSM</span></div></div>
+      <div class="p-item"><h4>Paper Laminates</h4><p>High-clarity paper laminates for superior adhesion and barrier properties across food and industrial packaging.</p><div class="p-item-tags"><span class="tag-sm">LDPE Coated</span><span class="tag-sm">Food Grade</span><span class="tag-sm">Custom GSM</span></div></div>
+      <div class="p-item"><h4>Board Laminates</h4><p>Rigid board laminates for structural strength in cartons, cups, and industrial packaging applications.</p><div class="p-item-tags"><span class="tag-sm">2-Ply</span><span class="tag-sm">3-Ply</span><span class="tag-sm">500–915mm Width</span></div></div>
+      <div class="p-item"><h4>Foil Laminates</h4><p>Aluminium foil-coated laminates for heat sealing, high-barrier packaging, and premium presentation.</p><div class="p-item-tags"><span class="tag-sm">Aluminium Foil</span><span class="tag-sm">Heat Seal</span><span class="tag-sm">High Barrier</span></div></div>
+      <div class="p-item"><h4>Film Laminates</h4><p>BOPP, PE, and PET film laminates with excellent gloss, printability, and moisture resistance.</p><div class="p-item-tags"><span class="tag-sm">BOPP</span><span class="tag-sm">PET</span><span class="tag-sm">PE Film</span></div></div>
+      <div class="p-item"><h4>Paper Cup Raw Materials</h4><p>Cup stock fans, ripple fans, and stiffener paper — all raw components for paper cup manufacturers worldwide.</p><div class="p-item-tags"><span class="tag-sm">Cup Stock Fan</span><span class="tag-sm">Ripple Fan</span><span class="tag-sm">Stiffener Paper</span></div></div>
+    </div>
+    <div class="spec-wrap">
+      <h3>Specifications</h3>
+      <table class="spec"><thead><tr><th>Specification</th><th>Details</th></tr></thead><tbody>
+        <tr><td>Available Forms</td><td>Reel, Sheet &amp; Blanks</td></tr>
+        <tr><td>Substrate Grade</td><td>Virgin Kraft, Bleach Kraft, Recyclable Kraft</td></tr>
+        <tr><td>Coating</td><td>2 Ply &amp; 3 Ply</td></tr>
+        <tr><td>Printing</td><td>4-Colour Flexo Available</td></tr>
+        <tr><td>Reel Width</td><td>500 mm to 915 mm</td></tr>
+        <tr><td>Sheet Length</td><td>200 mm to 1,200 mm</td></tr>
+        <tr><td>Blank Sizes</td><td>2 Oz to 32 Oz</td></tr>
+        <tr><td>GSM / Micron</td><td>90 to 300</td></tr>
+        <tr><td>Certifications</td><td>Food Grade · Biodegradable · Temperature Resistant · Odour-Free</td></tr>
+      </tbody></table>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <button class="btn-dark" onclick="go('contact')">Request a Quote <span class="arr">→</span></button>
+      <a href="https://santeglobal.co" target="_blank" class="btn-out">Visit santeglobal.co →</a>
+    </div>
+  </div>
+  <footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of manufacturing excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li><li><a onclick="go('importexport')">Import / Export</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p><div class="f-links"><a>Privacy Policy</a><a>Terms of Service</a></div></div></footer>
+</div>
+
+<!-- ══════════ DIVINAECO ══════════ -->
+<div id="p-pk-divina" class="page">
+  <div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<a onclick="go('packaging')">Packaging</a>›<span>DivinaEco Pack</span></div>
+  <div class="cat-hero"><div class="eyebrow">✦ Our Sister Brand</div><div class="d-title"><em>DivinaEco</em> Pack</div><p class="d-sub">Premium paper cup solutions engineered for modern food service — food-grade certified, biodegradable, and beautifully printable. Built on the same 32-year legacy as Sante Global.</p></div>
+  <div class="divina-panel">
+    <div>
+      <div class="dp-eyebrow">✦ Our Sister Brand</div>
+      <div class="dp-title">Meet DivinaECO Pack</div>
+      <p class="dp-desc">Our premium paper cup brand engineered for modern cafes, restaurants, and QSRs. Every cup is food-grade certified, biodegradable, and beautifully printable — built on the same 32-year legacy as Sante Global.</p>
+      <ul class="dp-feats">
+        <li><div><strong>Sizes 2 Oz to 32 Oz</strong><span>Covers every beverage from espresso shots to large cold drinks.</span></div></li>
+        <li><div><strong>Custom Full-Colour Printing</strong><span>4-colour flexo on all cup sizes with low minimum block.</span></div></li>
+        <li><div><strong>Ripple and Double Wall Cups</strong><span>Superior heat insulation without a separate sleeve.</span></div></li>
+        <li><div><strong>100% Food Grade &amp; Biodegradable</strong><span>Certified safe, certified eco, zero compromise.</span></div></li>
+      </ul>
+      <div class="dp-btns">
+        <a href="https://www.divinaeco.com" target="_blank" class="btn-gold">Visit DivinaEco →</a>
+        <button class="btn-out" style="color:#fff;border-color:rgba(255,255,255,0.25);" onclick="go('contact')">Contact Us</button>
+      </div>
+    </div>
+    <div class="dp-right">
+      <div class="eyebrow" style="color:var(--gold2);margin-bottom:1.5rem;">Cup Range Specifications</div>
+      <div class="dp-spec-row"><span class="sk">Single Wall</span><span class="sv">2 Oz – 16 Oz</span></div>
+      <div class="dp-spec-row"><span class="sk">Double Wall</span><span class="sv">8 Oz – 24 Oz</span></div>
+      <div class="dp-spec-row"><span class="sk">Ripple Wall</span><span class="sv">8 Oz – 20 Oz</span></div>
+      <div class="dp-spec-row"><span class="sk">Cold Cup</span><span class="sv">12 Oz – 32 Oz</span></div>
+      <div class="dp-spec-row"><span class="sk">Espresso Cup</span><span class="sv">2 Oz – 4 Oz</span></div>
+      <div class="dp-spec-row"><span class="sk">Printing</span><span class="sv">4-Colour Flexo</span></div>
+      <div class="dp-spec-row"><span class="sk">Material</span><span class="sv">Virgin &amp; Bleach Kraft</span></div>
+      <div class="dp-spec-row"><span class="sk">Certification</span><span class="sv">Food Grade · BPA Free · Biodegradable</span></div>
+    </div>
+  </div>
+  <footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of manufacturing excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li><li><a onclick="go('importexport')">Import / Export</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p><div class="f-links"><a>Privacy Policy</a><a>Terms of Service</a></div></div></footer>
+</div>
+
+<!-- ══════════ HEALTHCARE ══════════ -->
+<div id="p-healthcare" class="page">
+  <div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<span>Healthcare</span></div>
+  <div class="cat-hero"><div class="eyebrow">Category 02</div><div class="d-title">Healthcare</div><p class="d-sub">Medical devices, surgical implants, and comprehensive hospital supply chains — trusted by healthcare institutions across India.</p></div>
+  <div class="brands-sec">
+    <div class="brands-grid">
+      <div class="b-card" onclick="go('hc-sante')"><div class="b-icon">💊</div><div class="b-name">Sante Life Science</div><div class="b-type">Medical Products &amp; Devices</div><p class="b-desc">A comprehensive range of medical equipment and diagnostic devices for hospitals, clinics, and healthcare practitioners.</p><div class="b-tags"><span class="b-tag">Diagnostics</span><span class="b-tag">Monitoring</span><span class="b-tag">Surgical</span><span class="b-tag">Respiratory</span></div><div class="b-link">View Products <span>→</span></div></div>
+      <div class="b-card" onclick="go('hc-arcmedic')"><div class="b-icon">🦴</div><div class="b-name">Arcmedic Life Science</div><div class="b-type">Surgical Implants</div><p class="b-desc">Precision-engineered implants for orthopaedic, spinal, and trauma procedures — designed for durability and patient safety.</p><div class="b-tags"><span class="b-tag">Orthopaedic</span><span class="b-tag">Spinal</span><span class="b-tag">Trauma</span><span class="b-tag">Arthroscopy</span></div><div class="b-link">View Products <span>→</span></div></div>
+      <div class="b-card" onclick="go('hc-govind')"><div class="b-icon">🏨</div><div class="b-name">Govind Hospitals</div><div class="b-type">Hospital Supplies</div><p class="b-desc">A complete portfolio of hospital consumables and operational supplies — from PPE to patient care essentials.</p><div class="b-tags"><span class="b-tag">PPE</span><span class="b-tag">Consumables</span><span class="b-tag">Patient Care</span><span class="b-tag">Sterilisation</span></div><div class="b-link">View Products <span>→</span></div></div>
+    </div>
+  </div>
+  <footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of manufacturing excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li><li><a onclick="go('importexport')">Import / Export</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p><div class="f-links"><a>Privacy Policy</a><a>Terms of Service</a></div></div></footer>
+</div>
+
+<!-- HC sub-pages -->
+<div id="p-hc-sante" class="page">
+  <div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<a onclick="go('healthcare')">Healthcare</a>›<span>Sante Life Science</span></div>
+  <div class="cat-hero"><div class="eyebrow">Healthcare · Sante Life Science</div><div class="d-title">Medical Products &amp; Devices</div><p class="d-sub">A comprehensive range of medical equipment for modern healthcare facilities — built to clinical standards with a focus on reliability and patient outcomes.</p></div>
+  <div class="prod-sec">
+    <div class="p-list">
+      <div class="p-item"><h4>Patient Monitoring Systems</h4><p>Multi-parameter monitors tracking ECG, SpO₂, NIBP, temperature, and respiration — for ICU, OT, and general wards.</p><div class="p-item-tags"><span class="tag-sm">ICU Grade</span><span class="tag-sm">Multi-Parameter</span><span class="tag-sm">Portable</span></div></div>
+      <div class="p-item"><h4>Diagnostic Imaging</h4><p>Portable and fixed ultrasound machines, X-ray accessories, and imaging aids for diagnostic centres and hospitals.</p><div class="p-item-tags"><span class="tag-sm">Ultrasound</span><span class="tag-sm">Radiology</span></div></div>
+      <div class="p-item"><h4>Surgical Instruments</h4><p>Stainless steel and titanium surgical instruments for general, laparoscopic, and speciality surgeries.</p><div class="p-item-tags"><span class="tag-sm">Stainless Steel</span><span class="tag-sm">Titanium</span><span class="tag-sm">Laparoscopic</span></div></div>
+      <div class="p-item"><h4>Infusion &amp; IV Therapy</h4><p>IV cannulas, infusion sets, volumetric pumps, and syringe pumps for accurate drug delivery.</p><div class="p-item-tags"><span class="tag-sm">IV Sets</span><span class="tag-sm">Infusion Pumps</span></div></div>
+      <div class="p-item"><h4>Laboratory Diagnostics</h4><p>Haematology analysers, biochemistry reagents, urine analysers, and rapid diagnostic test kits.</p><div class="p-item-tags"><span class="tag-sm">Haematology</span><span class="tag-sm">Biochemistry</span><span class="tag-sm">Rapid Tests</span></div></div>
+      <div class="p-item"><h4>Respiratory Care</h4><p>Pulse oximeters, nebulizers, ventilator accessories, and oxygen concentrators for respiratory therapy.</p><div class="p-item-tags"><span class="tag-sm">Ventilator</span><span class="tag-sm">Oxygen</span><span class="tag-sm">Nebulizer</span></div></div>
+    </div>
+    <button class="btn-dark" onclick="go('contact')">Enquire Now <span class="arr">→</span></button>
+  </div>
+  <footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of manufacturing excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li><li><a onclick="go('importexport')">Import / Export</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p></div></footer>
+</div>
+<div id="p-hc-arcmedic" class="page">
+  <div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<a onclick="go('healthcare')">Healthcare</a>›<span>Arcmedic Life Science</span></div>
+  <div class="cat-hero"><div class="eyebrow">Healthcare · Arcmedic Life Science</div><div class="d-title">Surgical Implants</div><p class="d-sub">Precision-engineered implants for orthopaedic, spinal, and trauma surgery — exceptional biocompatibility, durability, and surgical ease.</p></div>
+  <div class="prod-sec">
+    <div class="p-list">
+      <div class="p-item"><h4>Orthopaedic Implants</h4><p>Total knee replacement, total hip replacement, and partial joint replacement systems with modular design for precise anatomical fit.</p><div class="p-item-tags"><span class="tag-sm">Total Knee</span><span class="tag-sm">Total Hip</span><span class="tag-sm">Modular Design</span></div></div>
+      <div class="p-item"><h4>Spinal Implants</h4><p>Cervical and lumbar fusion systems, pedicle screw systems, interbody cages, and disc replacement implants.</p><div class="p-item-tags"><span class="tag-sm">Cervical</span><span class="tag-sm">Lumbar</span><span class="tag-sm">Pedicle Screw</span></div></div>
+      <div class="p-item"><h4>Trauma Implants</h4><p>Intramedullary nails, locking plates, cortical screws, and cannulated screws for fracture fixation across all bone types.</p><div class="p-item-tags"><span class="tag-sm">Nails</span><span class="tag-sm">Locking Plates</span><span class="tag-sm">Cannulated Screws</span></div></div>
+      <div class="p-item"><h4>Arthroscopy Systems</h4><p>Anchors, meniscal repair systems, and ACL reconstruction implants for minimally invasive joint surgery.</p><div class="p-item-tags"><span class="tag-sm">Knee</span><span class="tag-sm">Shoulder</span><span class="tag-sm">ACL</span></div></div>
+      <div class="p-item"><h4>CMF Implants</h4><p>Titanium mesh, plates, and screws for cranial reconstruction and facial fracture repair procedures.</p><div class="p-item-tags"><span class="tag-sm">Titanium</span><span class="tag-sm">Cranial</span><span class="tag-sm">Facial</span></div></div>
+      <div class="p-item"><h4>Bone Grafts &amp; Biologics</h4><p>Synthetic bone graft substitutes, demineralised bone matrix, and growth factor delivery systems for bone healing.</p><div class="p-item-tags"><span class="tag-sm">Synthetic</span><span class="tag-sm">DBM</span><span class="tag-sm">Growth Factor</span></div></div>
+    </div>
+    <button class="btn-dark" onclick="go('contact')">Enquire Now <span class="arr">→</span></button>
+  </div>
+  <footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of manufacturing excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li><li><a onclick="go('importexport')">Import / Export</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p></div></footer>
+</div>
+<div id="p-hc-govind" class="page">
+  <div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<a onclick="go('healthcare')">Healthcare</a>›<span>Govind Hospitals</span></div>
+  <div class="cat-hero"><div class="eyebrow">Healthcare · Govind Hospitals</div><div class="d-title">Hospital Supply Products</div><p class="d-sub">A complete portfolio of hospital consumables and operational supplies — everything a healthcare facility needs from a single trusted source.</p></div>
+  <div class="prod-sec">
+    <div class="p-list">
+      <div class="p-item"><h4>Personal Protective Equipment</h4><p>Surgical gloves, face shields, N95/surgical masks, isolation gowns, and full protective suits for all medical staff.</p><div class="p-item-tags"><span class="tag-sm">Gloves</span><span class="tag-sm">N95 Masks</span><span class="tag-sm">Gowns</span></div></div>
+      <div class="p-item"><h4>Sterilisation &amp; Disinfection</h4><p>Autoclave pouches, sterilisation indicators, surface disinfectants, and instrument cleaning solutions.</p><div class="p-item-tags"><span class="tag-sm">Autoclave</span><span class="tag-sm">Disinfectants</span></div></div>
+      <div class="p-item"><h4>Patient Care Consumables</h4><p>Syringes, IV cannulas, catheters, urobags, NG tubes, and wound care dressings for routine patient management.</p><div class="p-item-tags"><span class="tag-sm">Syringes</span><span class="tag-sm">Catheters</span><span class="tag-sm">Dressings</span></div></div>
+      <div class="p-item"><h4>Linen &amp; Housekeeping</h4><p>Hospital linen, disposable bed sheets, pillow covers, curtains, and colour-coded waste disposal bags.</p><div class="p-item-tags"><span class="tag-sm">Linen</span><span class="tag-sm">Disposables</span><span class="tag-sm">Waste Bags</span></div></div>
+      <div class="p-item"><h4>Pharmacy &amp; Lab Supplies</h4><p>Specimen collection tubes, culture media, reagent strips, and pharmacy dispensing consumables.</p><div class="p-item-tags"><span class="tag-sm">Specimen</span><span class="tag-sm">Reagents</span><span class="tag-sm">Culture Media</span></div></div>
+      <div class="p-item"><h4>Medical Furniture &amp; Equipment</h4><p>Hospital beds, IV stands, wheelchairs, stretchers, examination tables, and OT accessories.</p><div class="p-item-tags"><span class="tag-sm">Beds</span><span class="tag-sm">Wheelchairs</span><span class="tag-sm">OT Accessories</span></div></div>
+    </div>
+    <button class="btn-dark" onclick="go('contact')">Enquire Now <span class="arr">→</span></button>
+  </div>
+  <footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of manufacturing excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li><li><a onclick="go('importexport')">Import / Export</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p></div></footer>
+</div>
+
+<!-- ══════════ REAL ESTATE ══════════ -->
+<div id="p-realestate" class="page">
+  <div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<span>Real Estate</span></div>
+  <div class="cat-hero"><div class="eyebrow">Category 03</div><div class="d-title">Real Estate</div><p class="d-sub">Quality residential and commercial developments across Maharashtra — building modern living spaces with the reliability the Sante name stands for.</p></div>
+  <div class="brands-sec">
+    <div class="brands-grid">
+      <div class="b-card" onclick="go('re-sante')"><div class="b-icon">🏢</div><div class="b-name">Sante Global</div><div class="b-type">Real Estate Development</div><p class="b-desc">Premium residential and mixed-use real estate projects with quality construction across Maharashtra.</p><div class="b-link">View Projects <span>→</span></div></div>
+      <div class="b-card" onclick="go('re-manik')"><div class="b-icon">🏗️</div><div class="b-name">Manik Constructions</div><div class="b-type">Residential Projects</div><p class="b-desc">Delivering landmark residential developments — including Bluesky and Anandvan — across the region.</p><div class="b-link">View Projects <span>→</span></div></div>
+      <div class="b-card" onclick="go('re-shiv')"><div class="b-icon">🏠</div><div class="b-name">Shiv Builders</div><div class="b-type">Housing &amp; Commercial</div><p class="b-desc">Building homes and commercial spaces with emphasis on value, durability, and community-focused design.</p><div class="b-link">View Projects <span>→</span></div></div>
+      <div class="b-card" onclick="go('re-omnarayan')"><div class="b-icon">🌿</div><div class="b-name">Om Narayan</div><div class="b-type">Housing Societies</div><p class="b-desc">Thoughtfully designed housing societies including Titan Housing Society — affordable homes with premium finishes.</p><div class="b-link">View Projects <span>→</span></div></div>
+    </div>
+  </div>
+  <footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of manufacturing excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li><li><a onclick="go('importexport')">Import / Export</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p></div></footer>
+</div>
+
+<!-- RE sub-pages -->
+<div id="p-re-sante" class="page"><div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<a onclick="go('realestate')">Real Estate</a>›<span>Sante Global</span></div><div class="cat-hero"><div class="eyebrow">Real Estate · Sante Global</div><div class="d-title">Sante Global Projects</div><p class="d-sub">Premium residential and mixed-use real estate developments by the Sante Global group.</p></div><div class="coming-sec"><div class="coming-inner"><div style="font-size:2.5rem;margin-bottom:1.5rem;">🏗️</div><div class="d-title" style="font-size:1.8rem;margin-bottom:0.75rem;">Projects Coming Soon</div><p>We are curating our project portfolio. Detailed information — including Bluesky, Anandvan, and Titan Housing Society — will be available here shortly.</p><button class="btn-dark" onclick="go('contact')">Register Interest <span class="arr">→</span></button></div></div><footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p></div></footer></div>
+<div id="p-re-manik" class="page"><div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<a onclick="go('realestate')">Real Estate</a>›<span>Manik Constructions</span></div><div class="cat-hero"><div class="eyebrow">Real Estate · Manik Constructions</div><div class="d-title">Manik Constructions</div><p class="d-sub">Delivering quality residential developments across Maharashtra — trusted homes built to last.</p></div><div class="coming-sec"><div class="coming-inner"><div style="font-size:2.5rem;margin-bottom:1.5rem;">🏗️</div><div class="d-title" style="font-size:1.8rem;margin-bottom:0.75rem;">Projects Coming Soon</div><p>Project details for Bluesky, Anandvan, and other Manik Constructions developments will be listed here shortly.</p><button class="btn-dark" onclick="go('contact')">Register Interest <span class="arr">→</span></button></div></div><footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p></div></footer></div>
+<div id="p-re-shiv" class="page"><div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<a onclick="go('realestate')">Real Estate</a>›<span>Shiv Builders</span></div><div class="cat-hero"><div class="eyebrow">Real Estate · Shiv Builders</div><div class="d-title">Shiv Builders</div><p class="d-sub">Quality homes and commercial spaces for communities across Maharashtra.</p></div><div class="coming-sec"><div class="coming-inner"><div style="font-size:2.5rem;margin-bottom:1.5rem;">🏠</div><div class="d-title" style="font-size:1.8rem;margin-bottom:0.75rem;">Projects Coming Soon</div><p>Shiv Builders project portfolio will be available here shortly. Contact us for current offerings.</p><button class="btn-dark" onclick="go('contact')">Register Interest <span class="arr">→</span></button></div></div><footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p></div></footer></div>
+<div id="p-re-omnarayan" class="page"><div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<a onclick="go('realestate')">Real Estate</a>›<span>Om Narayan</span></div><div class="cat-hero"><div class="eyebrow">Real Estate · Om Narayan</div><div class="d-title">Om Narayan</div><p class="d-sub">Thoughtfully designed housing societies including Titan Housing Society — affordable living with premium finishes.</p></div><div class="coming-sec"><div class="coming-inner"><div style="font-size:2.5rem;margin-bottom:1.5rem;">🌿</div><div class="d-title" style="font-size:1.8rem;margin-bottom:0.75rem;">Projects Coming Soon</div><p>Om Narayan project portfolio including Titan Housing Society will be listed here shortly.</p><button class="btn-dark" onclick="go('contact')">Register Interest <span class="arr">→</span></button></div></div><footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p></div></footer></div>
+
+<!-- ══════════ IMPORT / EXPORT ══════════ -->
+<div id="p-importexport" class="page">
+  <div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<span>Import / Export</span></div>
+  <div class="cat-hero"><div class="eyebrow">Category 04</div><div class="d-title">Merchant Import / Export</div><p class="d-sub">Global trading in industrial machinery and premium food products — connecting Indian and international markets with three decades of supply chain expertise.</p></div>
+  <div class="prod-sec">
+    <div class="p-list">
+      <div class="p-item"><h4>Industrial Machinery</h4><p>Import and export of manufacturing machinery, packaging equipment, and industrial processing units — sourced globally, delivered to specification.</p><div class="p-item-tags"><span class="tag-sm">Packaging Machinery</span><span class="tag-sm">Processing Units</span><span class="tag-sm">Industrial Equipment</span></div></div>
+      <div class="p-item"><h4>Premium Olive Oil</h4><p>Import of certified extra virgin and refined olive oils from top European producing regions — for food service, retail, and industrial applications.</p><div class="p-item-tags"><span class="tag-sm">Extra Virgin</span><span class="tag-sm">Refined</span><span class="tag-sm">Bulk &amp; Retail</span></div></div>
+      <div class="p-item"><h4>Food Products</h4><p>International trade in packaged and bulk food commodities — specialty foods and processed food products for distribution across India.</p><div class="p-item-tags"><span class="tag-sm">Bulk Food</span><span class="tag-sm">Packaged Foods</span><span class="tag-sm">Specialty Items</span></div></div>
+      <div class="p-item"><h4>Raw Materials Trade</h4><p>Merchant trading in industrial raw materials and packaging substrates — leveraging Sante Global's 32-year supply chain expertise.</p><div class="p-item-tags"><span class="tag-sm">Paper &amp; Board</span><span class="tag-sm">Laminates</span><span class="tag-sm">Polymers</span></div></div>
+    </div>
+    <button class="btn-dark" onclick="go('contact')">Enquire Now <span class="arr">→</span></button>
+  </div>
+  <footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of manufacturing excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li><li><a onclick="go('importexport')">Import / Export</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p></div></footer>
+</div>
+
+<!-- ══════════ PLASTIC & POLYMER ══════════ -->
+<div id="p-plastic" class="page">
+  <div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<span>Plastic &amp; Polymer</span></div>
+  <div class="cat-hero"><div class="eyebrow">Category 05</div><div class="d-title">Plastic &amp; Polymer</div><p class="d-sub">Durable plastic products for household and industrial applications — plus innovative solar floater technology for renewable energy generation.</p></div>
+  <div class="brands-sec">
+    <div class="brands-grid">
+      <div class="b-card" onclick="go('pl-himalay')"><div class="b-icon">💧</div><div class="b-name">Himalay</div><div class="b-type">Plastic Products</div><p class="b-desc">Water storage tanks, plastic chairs, and durable containers built for Indian households and industry.</p><div class="b-tags"><span class="b-tag">Water Tanks</span><span class="b-tag">Furniture</span><span class="b-tag">Industrial</span></div><div class="b-link">View Products <span>→</span></div></div>
+      <div class="b-card" onclick="go('pl-diamond')"><div class="b-icon">💎</div><div class="b-name">Diamond</div><div class="b-type">Plastic Products</div><p class="b-desc">Quality plastic products for everyday household and commercial use — durability and affordability in every item.</p><div class="b-tags"><span class="b-tag">Household</span><span class="b-tag">Commercial</span><span class="b-tag">Storage</span></div><div class="b-link">View Products <span>→</span></div></div>
+      <div class="b-card" onclick="go('pl-himstrong')"><div class="b-icon">🏠</div><div class="b-name">Him Strong</div><div class="b-type">Household Plastic Items</div><p class="b-desc">Strong, practical plastic items built for everyday Indian households — utility and longevity in every product.</p><div class="b-tags"><span class="b-tag">Homewares</span><span class="b-tag">Kitchen</span><span class="b-tag">Storage</span></div><div class="b-link">View Products <span>→</span></div></div>
+      <div class="b-card" onclick="go('pl-himalayTuff')"><div class="b-icon">☀️</div><div class="b-name">Himalay Tuff</div><div class="b-type">Solar Floaters</div><p class="b-desc">Innovative floating platform systems for solar panel installations on water bodies — clean energy meets polymer engineering.</p><div class="b-tags"><span class="b-tag">Solar Floaters</span><span class="b-tag">HDPE</span><span class="b-tag">Renewable Energy</span></div><div class="b-link">View Products <span>→</span></div></div>
+    </div>
+  </div>
+  <footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of manufacturing excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li><li><a onclick="go('importexport')">Import / Export</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p></div></footer>
+</div>
+
+<!-- Plastic sub-pages -->
+<div id="p-pl-himalay" class="page"><div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<a onclick="go('plastic')">Plastic &amp; Polymer</a>›<span>Himalay</span></div><div class="cat-hero"><div class="eyebrow">Plastic &amp; Polymer · Himalay</div><div class="d-title">Himalay Plastic Products</div><p class="d-sub">Durable, food-safe plastic products for household and commercial use — built to withstand Indian conditions.</p></div><div class="prod-sec"><div class="p-list"><div class="p-item"><h4>Water Storage Tanks</h4><p>Triple-layer water storage tanks — UV-stabilised, food-safe, and built for rooftop installation.</p><div class="p-item-tags"><span class="tag-sm">500L–10,000L</span><span class="tag-sm">UV Stabilised</span><span class="tag-sm">Food Safe</span></div></div><div class="p-item"><h4>Plastic Chairs &amp; Furniture</h4><p>Stackable plastic chairs, stools, and tables in various colours — for home, office, and outdoor use.</p><div class="p-item-tags"><span class="tag-sm">Stackable</span><span class="tag-sm">Weather Resistant</span></div></div><div class="p-item"><h4>Storage Containers</h4><p>Airtight and standard storage bins, buckets, and containers for kitchen, garden, and industrial needs.</p><div class="p-item-tags"><span class="tag-sm">Airtight</span><span class="tag-sm">Various Sizes</span></div></div><div class="p-item"><h4>Industrial Drums &amp; Bins</h4><p>HDPE drums, waste bins, and industrial containers for manufacturing, agriculture, and commercial applications.</p><div class="p-item-tags"><span class="tag-sm">HDPE</span><span class="tag-sm">Industrial Grade</span></div></div></div><button class="btn-dark" onclick="go('contact')">Enquire Now <span class="arr">→</span></button></div><footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p></div></footer></div>
+<div id="p-pl-diamond" class="page"><div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<a onclick="go('plastic')">Plastic &amp; Polymer</a>›<span>Diamond</span></div><div class="cat-hero"><div class="eyebrow">Plastic &amp; Polymer · Diamond</div><div class="d-title">Diamond Plastic Products</div><p class="d-sub">Quality plastic products for household and commercial use — durability and value in every product.</p></div><div class="prod-sec"><div class="p-list"><div class="p-item"><h4>Household Plasticware</h4><p>Kitchen containers, serving trays, storage boxes, and everyday plasticware for Indian households.</p><div class="p-item-tags"><span class="tag-sm">BPA Free</span><span class="tag-sm">Food Safe</span></div></div><div class="p-item"><h4>Storage Solutions</h4><p>Modular storage units, stacking boxes, and multipurpose containers for home and commercial organisation.</p><div class="p-item-tags"><span class="tag-sm">Modular</span><span class="tag-sm">Stackable</span></div></div><div class="p-item"><h4>Commercial Products</h4><p>Plastic crates, pallets, and containers for retail, warehousing, and light industrial applications.</p><div class="p-item-tags"><span class="tag-sm">Crates</span><span class="tag-sm">Pallets</span></div></div></div><button class="btn-dark" onclick="go('contact')">Enquire Now <span class="arr">→</span></button></div><footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p></div></footer></div>
+<div id="p-pl-himstrong" class="page"><div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<a onclick="go('plastic')">Plastic &amp; Polymer</a>›<span>Him Strong</span></div><div class="cat-hero"><div class="eyebrow">Plastic &amp; Polymer · Him Strong</div><div class="d-title">Him Strong Household Items</div><p class="d-sub">Practical, durable plastic items designed for the everyday Indian home — strong, safe, and affordable.</p></div><div class="prod-sec"><div class="p-list"><div class="p-item"><h4>Kitchen Items</h4><p>Mugs, glasses, plates, bowls, and kitchen organisers for daily household use.</p><div class="p-item-tags"><span class="tag-sm">BPA Free</span><span class="tag-sm">Microwave Safe</span></div></div><div class="p-item"><h4>Bathroom Accessories</h4><p>Buckets, mugs, soap dishes, and storage organisers for bathroom use — durable and hygienic.</p><div class="p-item-tags"><span class="tag-sm">Anti-Slip</span><span class="tag-sm">Durable</span></div></div><div class="p-item"><h4>Utility &amp; Storage</h4><p>Laundry baskets, waste bins, garden pots, and utility racks for efficient home organisation.</p><div class="p-item-tags"><span class="tag-sm">Utility</span><span class="tag-sm">Storage</span></div></div></div><button class="btn-dark" onclick="go('contact')">Enquire Now <span class="arr">→</span></button></div><footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p></div></footer></div>
+<div id="p-pl-himalayTuff" class="page"><div class="bc"><a onclick="go('home')">Home</a>›<a onclick="go('products')">Products</a>›<a onclick="go('plastic')">Plastic &amp; Polymer</a>›<span>Himalay Tuff</span></div><div class="cat-hero"><div class="eyebrow">Plastic &amp; Polymer · Himalay Tuff</div><div class="d-title">Solar Floaters</div><p class="d-sub">Innovative floating platform systems for solar panel installations on water bodies — engineered for buoyancy, durability, and clean energy generation.</p></div><div class="prod-sec"><div class="p-list"><div class="p-item"><h4>Floating Solar Platforms</h4><p>Modular HDPE floater units supporting solar panel arrays on lakes, reservoirs, and water treatment facilities.</p><div class="p-item-tags"><span class="tag-sm">HDPE</span><span class="tag-sm">UV Resistant</span><span class="tag-sm">Modular</span></div></div><div class="p-item"><h4>Anchoring Systems</h4><p>Mooring and anchoring solutions for floating solar installations — stability in varying water levels and wind conditions.</p><div class="p-item-tags"><span class="tag-sm">Mooring</span><span class="tag-sm">Wind Rated</span></div></div><div class="p-item"><h4>Walkway Floaters</h4><p>Maintenance walkway systems integrated into floating solar platforms for safe panel access and cleaning.</p><div class="p-item-tags"><span class="tag-sm">Safety</span><span class="tag-sm">Maintenance Access</span></div></div><div class="p-item"><h4>Custom Configurations</h4><p>Bespoke floating platform designs for large-scale utility projects, irrigation ponds, and industrial water bodies.</p><div class="p-item-tags"><span class="tag-sm">Custom Design</span><span class="tag-sm">Large Scale</span></div></div></div><button class="btn-dark" onclick="go('contact')">Enquire Now <span class="arr">→</span></button></div><footer><div class="footer-main"><div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>Built on 32 years of excellence.</p></div><div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div><div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div><div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p></div></div></div><div class="footer-bottom"><p>© 2025 Sante Global Industries LLP.</p></div></footer></div>
+
+<!-- ══════════ ABOUT ══════════ -->
+<div id="p-about" class="page">
+  <div class="bc"><a onclick="go('home')">Home</a>›<span>About</span></div>
+  <div class="about-hero">
+    <div><div class="eyebrow">Our Story</div><div class="d-title">Rooted in Dhule,<br>Built for <em>the World</em></div></div>
+    <div><p style="font-size:0.9rem;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:1rem;">Sante Global Industries LLP was established in 1992 in Dhule, Maharashtra, with a singular focus: producing world-class paper packaging materials that meet international food-grade and eco standards.</p><p style="font-size:0.9rem;font-weight:300;color:var(--muted);line-height:1.9;">Over three decades, that commitment to quality has driven expansion into Healthcare, Real Estate, Import/Export, and Plastic &amp; Polymer verticals — creating a diversified conglomerate with deep expertise across five major industries.</p></div>
+  </div>
+  <div class="about-body">
+    <div class="eyebrow">Our Journey</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-year">1992</div><div class="tl-content"><h4>Foundation</h4><p>Sante Global Industries LLP established in Dhule, Maharashtra. Paper packaging manufacturing begins at the Awdhan MIDC facility.</p></div></div>
+      <div class="tl-item"><div class="tl-year">2000s</div><div class="tl-content"><h4>Export Expansion</h4><p>International sales grow to 25+ countries across Europe, Asia, and the Middle East. Multiple quality certifications achieved.</p></div></div>
+      <div class="tl-item"><div class="tl-year">2010s</div><div class="tl-content"><h4>Diversification</h4><p>Group expands into Healthcare, Real Estate, and Plastic &amp; Polymer verticals. New brands launched across all sectors.</p></div></div>
+      <div class="tl-item"><div class="tl-year">2020s</div><div class="tl-content"><h4>DivinaEco &amp; Global Reach</h4><p>Sister brand DivinaEco Pack launched for premium food service. Import/Export vertical expanded with global food products. Solar floater technology introduced.</p></div></div>
+    </div>
+    <div class="values-grid">
+      <div class="val"><h4>Mission</h4><p>To deliver quality products across every industry we operate in, driven by integrity, innovation, and 32 years of manufacturing excellence.</p></div>
+      <div class="val"><h4>Vision</h4><p>To be India's most trusted diversified conglomerate — known for quality, reliability, and sustainable practices across all verticals.</p></div>
+      <div class="val"><h4>Quality</h4><p>Multiple certifications including food-grade, biodegradable, and eco-safe standards maintained across all our manufacturing facilities.</p></div>
+      <div class="val"><h4>Global Reach</h4><p>Exports to 25+ countries with dedicated brand presences in India and Greece through our sister brand DivinaEco Pack.</p></div>
+    </div>
+    <div style="margin-top:3rem;display:flex;gap:1rem;flex-wrap:wrap;">
+      <button class="btn-dark" onclick="go('products')">Our Products <span class="arr">→</span></button>
+      <button class="btn-out" onclick="go('contact')">Contact Us</button>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-main">
+      <div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>A diversified industrial group spanning five industries, built on 32 years of manufacturing excellence from Dhule, Maharashtra.</p></div>
+      <div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li><li><a onclick="go('importexport')">Import / Export</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div>
+      <div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About Us</a></li><li><a onclick="go('contact')">Contact</a></li><li><a href="https://santeglobal.co" target="_blank">Packaging Site</a></li><li><a href="https://divinaeco.com" target="_blank">DivinaEco</a></li></ul></div>
+      <div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Plot No H-2/1, Awdhan MIDC, Near Laling Toll Plaza, Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p><p class="femail">santeglobal21@gmail.com</p></div></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Sante Global Industries LLP. All rights reserved.</p><div class="f-links"><a>Privacy Policy</a><a>Terms of Service</a></div></div>
+  </footer>
+</div>
+
+<!-- ══════════ CONTACT ══════════ -->
+<div id="p-contact" class="page">
+  <div class="bc"><a onclick="go('home')">Home</a>›<span>Contact</span></div>
+  <div class="cat-hero"><div class="eyebrow">Get In Touch</div><div class="d-title">Contact Us</div><p class="d-sub">Reach out for product enquiries, trade partnerships, or to learn more about any of our brands across all five verticals.</p></div>
+  <div class="contact-sec">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow">Our Details</div>
+        <div class="d-title" style="font-size:2rem;margin-bottom:0.75rem;">Let's Talk <em>Business</em></div>
+        <p style="font-size:0.88rem;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:2.5rem;max-width:420px;">Whether you're a retailer, manufacturer, healthcare institution, or global trader — our team is ready to assist with enquiries across all five verticals.</p>
+        <div class="c-item"><div class="c-ico">📍</div><div class="c-txt"><strong>Registered Office</strong><span>Plot No H-2/1, Awdhan MIDC, Near Laling Toll Plaza, Dhule, Maharashtra — 424006</span></div></div>
+        <div class="c-item"><div class="c-ico">✉️</div><div class="c-txt"><strong>Email</strong><span>connectus@santeglobal.co<br>santeglobal21@gmail.com</span></div></div>
+        <div class="c-item"><div class="c-ico">🌐</div><div class="c-txt"><strong>Websites</strong><span>santeglobal.co &nbsp;·&nbsp; divinaeco.com</span></div></div>
+        <div class="c-item"><div class="c-ico">📸</div><div class="c-txt"><strong>Instagram</strong><span>@sante_global_industries_llp</span></div></div>
+      </div>
+      <div class="contact-form-box">
+        <h3>Send an Enquiry</h3>
+        <p class="sub">Fill in the form below and our team will respond within one business day.</p>
+        <div class="form-row">
+          <div class="f-field"><label>First Name</label><input type="text" placeholder="Rahul"></div>
+          <div class="f-field"><label>Last Name</label><input type="text" placeholder="Sharma"></div>
+        </div>
+        <div class="f-field"><label>Email Address</label><input type="email" placeholder="rahul@company.com"></div>
+        <div class="f-field"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210"></div>
+        <div class="f-field"><label>Subject / Vertical</label>
+          <select>
+            <option value="" disabled selected>Select a vertical</option>
+            <option>Packaging</option>
+            <option>Healthcare</option>
+            <option>Real Estate</option>
+            <option>Import / Export</option>
+            <option>Plastic &amp; Polymer</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="f-field"><label>Message</label><textarea rows="5" placeholder="Tell us about your requirements..."></textarea></div>
+        <button class="btn-dark" style="width:100%;justify-content:center;" id="send-btn" onclick="sendForm()">Send Message <span class="arr">→</span></button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-main">
+      <div class="f-brand"><div class="fl">Sante <em>Global</em></div><div class="fst">Industries LLP</div><p>A diversified industrial group spanning five industries, built on 32 years of manufacturing excellence from Dhule, Maharashtra.</p></div>
+      <div class="f-col"><h4>Products</h4><ul><li><a onclick="go('packaging')">Packaging</a></li><li><a onclick="go('healthcare')">Healthcare</a></li><li><a onclick="go('realestate')">Real Estate</a></li><li><a onclick="go('importexport')">Import / Export</a></li><li><a onclick="go('plastic')">Plastic &amp; Polymer</a></li></ul></div>
+      <div class="f-col"><h4>Company</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About Us</a></li><li><a onclick="go('contact')">Contact</a></li><li><a href="https://santeglobal.co" target="_blank">Packaging Site</a></li><li><a href="https://divinaeco.com" target="_blank">DivinaEco</a></li></ul></div>
+      <div class="f-col"><h4>Contact</h4><div class="f-contact"><p>Plot No H-2/1, Awdhan MIDC, Near Laling Toll Plaza, Dhule, Maharashtra 424006</p><p class="femail">connectus@santeglobal.co</p><p class="femail">santeglobal21@gmail.com</p></div></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Sante Global Industries LLP. All rights reserved.</p><div class="f-links"><a>Privacy Policy</a><a>Terms of Service</a></div></div>
+  </footer>
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('p-'+id);
+  if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+}
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('gone');
+    setTimeout(()=>document.getElementById('loader').style.display='none',700);
+  },1600);
+});
+function toggleMenu(){
+  const nl=document.querySelector('.nav-links');
+  const nc=document.querySelector('.nav-cta');
+  if(nl.style.display==='flex'){
+    nl.style.display='';nc.style.display='';
+  } else {
+    nl.style.cssText='display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#fff;border-bottom:1px solid #E6DDD0;padding:1.5rem 5%;gap:1.5rem;z-index:499;';
+    nc.style.cssText='display:block;margin:0 5% 1.5rem;position:static;';
+  }
+}
+function sendForm(){
+  const btn=document.getElementById('send-btn');
+  btn.innerHTML='Message Sent ✓';
+  btn.style.background='#2D6A4F';
+  btn.disabled=true;
+}
+</script>
+</body>
+</html>
